@@ -8,7 +8,9 @@ body {
   min-height: 100vh;
   background-color: #0d1117;
   color: #f0f6fc;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   display: flex;
   align-items: center;
   justify-content: center;
@@ -137,7 +139,9 @@ body {
   font-size: 1rem;
   padding: 12px 24px;
   border-radius: 8px;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 
 .official-link:hover {

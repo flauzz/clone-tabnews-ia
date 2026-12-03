@@ -1,8 +1,8 @@
-import './globals.css';
+import "./globals.css";
 
 export const metadata = {
-  title: 'TabNews - Em Construção',
-  description: 'Estamos nesse exato momento reconstruindo o TabNews.',
+  title: "TabNews - Em Construção",
+  description: "Estamos nesse exato momento reconstruindo o TabNews.",
 };
 
 export default function RootLayout({ children }) {

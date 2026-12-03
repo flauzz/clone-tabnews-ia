@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 const confettiStyle = {
-  position: 'fixed',
+  position: "fixed",
   top: 0,
   left: 0,
-  width: '100%',
-  height: '100%',
-  pointerEvents: 'none',
+  width: "100%",
+  height: "100%",
+  pointerEvents: "none",
   zIndex: 9999,
 };
 
@@ -19,7 +19,7 @@ export default function ConfettiAnimation() {
 
   useEffect(() => {
     // Respeita quem prefere menos movimento: não baixa nem roda a animação.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
@@ -27,7 +27,7 @@ export default function ConfettiAnimation() {
 
     // Carrega a biblioteca só no cliente e depois da hidratação,
     // tirando-a do bundle JavaScript inicial da página.
-    import('react-confetti').then((module) => {
+    import("react-confetti").then((module) => {
       if (!cancelled) {
         setConfetti(() => module.default);
       }
@@ -38,11 +38,11 @@ export default function ConfettiAnimation() {
     };
 
     updateDimensions();
-    window.addEventListener('resize', updateDimensions, { passive: true });
+    window.addEventListener("resize", updateDimensions, { passive: true });
 
     return () => {
       cancelled = true;
-      window.removeEventListener('resize', updateDimensions);
+      window.removeEventListener("resize", updateDimensions);
     };
   }, []);
 

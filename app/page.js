@@ -1,7 +1,7 @@
-import { Suspense } from 'react';
-import ConfettiAnimation from './Confetti';
+import { Suspense } from "react";
+import ConfettiAnimation from "./Confetti";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 const TABNEWS_API_TIMEOUT_MS = 3000;
 const CACHE_TTL_MS = 60 * 1000;
@@ -44,27 +44,29 @@ async function getTotalContents() {
 async function fetchTotalContents() {
   try {
     const response = await fetch(
-      'https://www.tabnews.com.br/api/v1/contents?strategy=new&page=1&per_page=1',
+      "https://www.tabnews.com.br/api/v1/contents?strategy=new&page=1&per_page=1",
       {
-        cache: 'no-store',
+        cache: "no-store",
         signal: AbortSignal.timeout(TABNEWS_API_TIMEOUT_MS),
-      }
+      },
     );
 
     if (!response.ok) {
-      console.error(`Falha ao consultar API do TabNews: status ${response.status}`);
+      console.error(
+        `Falha ao consultar API do TabNews: status ${response.status}`,
+      );
       return null;
     }
 
     // Só os headers interessam: descarta o corpo para liberar a conexão.
     response.body?.cancel();
 
-    const totalHeader = response.headers.get('x-pagination-total-rows');
+    const totalHeader = response.headers.get("x-pagination-total-rows");
     if (totalHeader) {
       return Number(totalHeader);
     }
 
-    const linkHeader = response.headers.get('link');
+    const linkHeader = response.headers.get("link");
     if (linkHeader) {
       const match = linkHeader.match(/page=(\d+)&per_page=\d+>; rel="last"/);
       if (match && match[1]) {
@@ -74,7 +76,7 @@ async function fetchTotalContents() {
 
     return null;
   } catch (error) {
-    console.error('Erro na requisição para API do TabNews:', error);
+    console.error("Erro na requisição para API do TabNews:", error);
     return null;
   }
 }
@@ -82,7 +84,9 @@ async function fetchTotalContents() {
 async function TotalContents() {
   const totalContents = await getTotalContents();
 
-  return totalContents !== null ? totalContents.toLocaleString('pt-BR') : 'Indisponível no momento';
+  return totalContents !== null
+    ? totalContents.toLocaleString("pt-BR")
+    : "Indisponível no momento";
 }
 
 export default function Home() {
@@ -100,17 +104,25 @@ export default function Home() {
         <h1 className="title">Clone TabNews</h1>
 
         <p className="phrase">
-          Estamos nesse exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto.
+          Estamos nesse exato momento reconstruindo o TabNews, um lugar na
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto.
         </p>
 
         <div className="stats-card">
-          <span className="stats-label">Total de conteúdos publicados no TabNews</span>
+          <span className="stats-label">
+            Total de conteúdos publicados no TabNews
+          </span>
           <span className="stats-value" aria-live="polite">
-            <Suspense fallback={<span className="stats-loading">Carregando…</span>}>
+            <Suspense
+              fallback={<span className="stats-loading">Carregando…</span>}
+            >
               <TotalContents />
             </Suspense>
           </span>
-          <span className="stats-note">Atualizado via API pública a cada minuto</span>
+          <span className="stats-note">
+            Atualizado via API pública a cada minuto
+          </span>
         </div>
 
         <div className="button-wrapper">
