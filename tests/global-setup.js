@@ -10,6 +10,10 @@ export default async function setup(project) {
     throw new Error("Build não encontrado. Rode `npm test`, que faz o build.");
   }
 
+  // `next start` roda em modo produção e não lê o `.env.development` sozinho.
+  // Carregando aqui, o servidor herda as credenciais do banco local.
+  process.loadEnvFile(".env.development");
+
   const port = await getFreePort();
   const baseUrl = `http://localhost:${port}`;
 

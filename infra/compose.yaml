@@ -1,0 +1,25 @@
+services:
+  database:
+    container_name: postgres-dev
+    image: postgres:19.0-alpine
+    env_file:
+      - ../.env.development
+    ports:
+      - "5432:5432"
+    # Permite que `docker compose up --wait` só retorne com o banco aceitando conexões.
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -h localhost -U $$POSTGRES_USER -d $$POSTGRES_DB",
+        ]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    volumes:
+      # A partir do Postgres 18, a imagem guarda os dados em
+      # /var/lib/postgresql/<versão>/docker, por isso o volume é montado aqui.
+      - postgres-data:/var/lib/postgresql
+
+volumes:
+  postgres-data:
