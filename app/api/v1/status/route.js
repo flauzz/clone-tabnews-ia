@@ -6,8 +6,7 @@ export async function GET() {
   const updatedAt = new Date().toISOString();
 
   const versionResult = await database.query("SHOW server_version;");
-  // Versão errada de propósito para testar o CI. NÃO FAZER MERGE.
-  const version = versionResult.rows[0].server_version.replace("19", "18");
+  const version = versionResult.rows[0].server_version;
 
   const maxConnectionsResult = await database.query("SHOW max_connections;");
   const maxConnections = Number(maxConnectionsResult.rows[0].max_connections);
