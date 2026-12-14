@@ -89,15 +89,9 @@ async function TotalContents() {
     : "Indisponível no momento";
 }
 
-// Quebra proposital para verificar que o CI detecta a falha. NÃO FAZER MERGE.
-function QuebraProposital() {
-  throw new Error("Home quebrada de propósito para testar o CI");
-}
-
 export default function Home() {
   return (
     <main className="page-wrapper">
-      <QuebraProposital />
       <ConfettiAnimation />
       <div className="card">
         <div className="badge-wrapper">
