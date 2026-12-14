@@ -23,4 +23,10 @@ describe("GET /api/v1/status", () => {
       opened_connections: 1,
     });
   });
+
+  // Teste sem expect de propósito para testar o lint do CI. NÃO FAZER MERGE.
+  test("responde com JSON", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+    await response.json();
+  });
 });
